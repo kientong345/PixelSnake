@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>PixelSnake</title>
+    <style>
+    #matrix {
+      /* margin: 0 auto; */
+      position: absolute; 
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      
+      display: grid;
+      grid-template-columns: repeat(50, 1fr); 
+      height: 900px;
+      width: 1800px;
+      border: 1px solid black;
+    }
+    .tile {
+      /* border: 1px solid #ccc; */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 10px;
+    }
+  </style>
+  </head>
+  <body>
+    <h2 id="score" style="margin: 0 auto; width: 100px;">0</h2>
+    <div id="matrix"></div>
+    <script>
+      const HEIGHT = 25;
+      const WIDTH = 50;
+      const matrix = document.getElementById('matrix');
+
+      for (let row = 0; row < HEIGHT; row++) {
+        for (let col = 0; col < WIDTH; col++) {
+          const cell = document.createElement('div');
+          cell.classList.add('tile');
+          cell.dataset.row = row;
+          cell.dataset.col = col;
+          matrix.appendChild(cell);
+        }
+      }
+    </script>
+    <script src="snake.js"></script>
+  </body>
+</html>
